@@ -16,7 +16,7 @@ export function DefaultIcon() {
       stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
-      className="lucide lucide-chevron-right preview-icon transition-transform duration-300 group-hover:translate-x-1 "
+      className="lucide lucide-chevron-right preview-icon  group-hover:animate-bounce-right"
     >
       <path d="m9 18 6-6-6-6" />
     </svg>
