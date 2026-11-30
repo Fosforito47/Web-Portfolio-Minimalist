@@ -18,20 +18,24 @@ body {
 }
 
 @theme {
-  --color-sidebar: #e0e0e0;
-  --color-outline: #e0e0e0;
-  --color-accent: #ed254e;
+  /* Brand Colors */
   --color-primary: #002a32;
-  --color-secondary: #5f777c;
-  --color-tertiary: #888;
+  --color-accent: #ed254e;
+  --color-on-accent: #fff;
 
-  /* Estados para Chips*/
+  /* Neutral Colors */
+  --color-muted: #5f777c;
+  --color-subtle: #888;
+  --color-border: #e0e0e0;
+
+  /****************** Estados para Chips *********************/
   --color-success: #008f64; /* Verde neón tipo “terminal” */
-  --color-success-foreground: #00ff9c;
   --color-error: #ff3333; /* Rojo neón, más vibrante que el destructive */
   --color-warning: #ffc800; /* Amarillo brillante tipo advertencia futurista */
   --color-info: #57b8ff; /* Azul cian frío que complementa tu secondary */
 }
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @media (max-width: 480px) {
   .role {

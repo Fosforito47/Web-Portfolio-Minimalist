@@ -16,7 +16,7 @@ export function DefaultIcon() {
       stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
-      className="lucide lucide-chevron-right preview-icon"
+      className="lucide lucide-chevron-right preview-icon transition-transform duration-300 group-hover:translate-x-1 "
     >
       <path d="m9 18 6-6-6-6" />
     </svg>
@@ -62,14 +62,14 @@ export function CardMedia({
             w-full h-full object-cover 
             transition-transform duration-300 ease-in-out
             group-hover:scale-110
-              ${className} `)}
+              ${className}`)}
           onError={() => {
             setImageError(true);
           }}
         />
       ) : (
         <div className="flex flex-col items-center justify-center p-4">
-          <span className="text-sm font-semibold text-primary/70">
+          <span className="text-sm font-semibold text-muted">
             {PreviewImg ? "Image failed" : "No Image"}
           </span>
         </div>
@@ -126,7 +126,7 @@ export function CardContent({
       {description && (
         <p
           className={twMerge(
-            `text-sm text-secondary  leading-relaxed ${descriptionClass}`,
+            `text-sm text-muted  leading-relaxed ${descriptionClass}`,
           )}
         >
           {description}
@@ -161,8 +161,8 @@ export function ChipsContainer({ Chips }) {
 }
 export function Chip({ label }) {
   return (
-    <div className="px-3 py-[2px] border border-tertiary 0 w-fit rounded-2xl">
-      <p className="text-[10px] text-tertiary font-medium">{label}</p>
+    <div className="px-3 py-[2px] border border-subtle-0 w-fit rounded-2xl">
+      <p className="text-[10px] text-subtle font-medium">{label}</p>
     </div>
   );
 }
@@ -252,6 +252,7 @@ export function ContentContainer({
 }
 /* === Contenedor principal del Card === */
 export function CardContainer({
+  id,
   children,
   className,
   scale = true,
@@ -259,7 +260,7 @@ export function CardContainer({
 }) {
   const base = `
     w-full min-w-[230px]
-    bg-container/5 border border-outline rounded-xl
+    border border-border rounded-xl
     transition-all duration-300 transform overflow-hidden
     group
 
@@ -274,6 +275,7 @@ export function CardContainer({
 
   return (
     <div
+      id={id}
       className={twMerge(
         `${base}  ${scaleStyle} ${shadowStyle} ${className || ""}`,
       )}

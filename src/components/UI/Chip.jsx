@@ -19,16 +19,14 @@ export function Chip({
    * setIsActive vuelve a renderizar el componente
    * useState(active): define el valor inicial con el valor por defecto del prop, en este caso 'false'
    */
-  const [isActive, setIsActive] = useState(active);
+  //   const [isActive, setIsActive] = useState(active);
 
   /* === Paleta de Colores === */
   /**
    * colorStyle define el color del borde y texto
    */
   const colorStyles = {
-    primary: `text-primary ${
-      isActive ? "border-accent" : "border-tertiary/40"
-    }`,
+    primary: `text-primary ${active ? "border-accent" : "border-border"}`,
   };
 
   const backgroundStyles = {
@@ -46,16 +44,15 @@ export function Chip({
   };
 
   /* === Manejador de Click  === */
-  const handleClick = () => {
-    setIsActive(!isActive);
-    onClick?.();
-  };
+  //   const handleClick = () => {
+  //     setIsActive(!isActive);
+  //     onClick?.();
+  //   };
 
   return (
     <button
       type="button"
-      onClick={handleClick}
-      aria-pressed={isActive}
+      onClick={onClick}
       className={`
         inline-flex items-center rounded-full
         font-medium select-none border-[1.5px]
@@ -82,7 +79,7 @@ export function Chip({
       <span
         className={`
           transition-colors duration-300
-          ${isActive ? "text-accent" : "text-primary"}
+          ${active ? "text-accent" : "text-primary"}
         `}
       >
         {label}

@@ -22,6 +22,7 @@ export function Button({
   translate = false,
   className = "",
   disabled = false,
+  iconAnimation,
 }) {
   /**
    *  inline-flex: crea un inline element
@@ -50,13 +51,13 @@ export function Button({
   const variants = {
     primary: `
 		bg-primary text-white rounded-3xl 
-		enabled:hover:bg-accent enabled:hover:text-white 
+		enabled:hover:bg-accent enabled:hover:text-on-accent 
         enabled:hover:border-accent
         px-[20px] py-[8px]
 		`,
     secondary: `
         border-2 border-tertiary/50  text-primary rounded-3xl 
-		enabled:hover:bg-accent enabled:hover:text-white 
+		enabled:hover:bg-accent enabled:hover:text-on-accent 
         enabled:hover:border-2  enabled:hover:border-accent
         px-[20px] py-[6px]
     `,

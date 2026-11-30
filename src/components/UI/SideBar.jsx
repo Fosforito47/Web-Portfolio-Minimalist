@@ -14,7 +14,7 @@ const SideBar = () => {
     w-full md:w-[220px]  
     shrink-0  gap-6 md:gap-8 
     border-b md:border-b-0 md:border-r 
-    border-sidebar 
+    border-border 
     px-4 md:px-[30px] 
     py-2 md:py-10
     items-center md:items-stretch"
