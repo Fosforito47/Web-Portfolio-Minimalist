@@ -1,61 +1,140 @@
 @import "tailwindcss";
 
+/* Dark Mode Configuration */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =================================
+   THEME CONFIGURATION
+================================= */
+
+@theme {
+  /* Brand colors */
+  --color-primary: #002a32;
+  --color-accent: #ed254e;
+  --color-on-accent: #ffffff;
+
+  /* Semantic colors */
+  --color-background: #ffffff;
+  --color-surface: #f4f6f5;
+  --color-surface-elevated: #ffffff;
+
+  --color-text-primary: #002a32;
+  --color-text-secondary: #536b70;
+  --color-text-subtle: #78888a;
+
+  --color-border: #dce3e1;
+
+  /* Feedback colors */
+  --color-success: #008f64;
+  --color-error: #ff3333;
+  --color-warning: #ffc800;
+  --color-info: #57b8ff;
+
+  /* Shadows */
+  --shadow-card: 0 4px 12px rgb(0 42 50 / 8%);
+  --shadow-card-hover: 0 10px 30px rgb(0 42 50 / 14%);
+
+  /* Animations */
+  --animate-bounce-right: bounce-right 0.6s ease-in-out infinite;
+}
+
+/* =================================
+   LIGHT MODE
+================================= */
+
+:root {
+  color-scheme: light;
+
+  --color-background: #ffffff;
+  --color-surface: #f4f6f5;
+  --color-surface-elevated: #ffffff;
+
+  --color-text-primary: #002a32;
+  --color-text-secondary: #536b70;
+  --color-text-subtle: #78888a;
+
+  --color-border: #dce3e1;
+
+  --shadow-card: 0 4px 12px rgb(0 42 50 / 8%);
+  --shadow-card-hover: 0 10px 30px rgb(0 42 50 / 14%);
+}
+
+/* =================================
+   DARK MODE
+================================= */
+
+.dark {
+  color-scheme: dark;
+
+  --color-background: #07191d;
+  --color-surface: #10272c;
+  --color-surface-elevated: #18343a;
+
+  --color-text-primary: #edf4f2;
+  --color-text-secondary: #a4b9b8;
+  --color-text-subtle: #81999a;
+
+  --color-border: #294147;
+
+  --shadow-card: 0 0 12px rgb(237 37 78 / 12%);
+  --shadow-card-hover: 0 0 22px rgb(237 37 78 / 30%);
+}
+
+/* =================================
+   GLOBAL STYLES
+================================= */
+
 body {
   font-family: "Inter", sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
 }
+
+/* =================================
+   TYPOGRAPHY
+================================= */
+
 .role {
   font-size: 12px;
-  letter-spacing: 2px; /* spreads letters apart */
+  letter-spacing: 2px;
   text-transform: uppercase;
-  color: #888;
+  color: var(--color-text-subtle);
   margin-bottom: 15px;
 }
+
 .section-title {
-  font-size: 4.5rem; /* 72px */
+  font-size: 4.5rem;
   line-height: 1;
   font-weight: bold;
   margin-bottom: 40px;
 }
 
-@theme {
-  /* Brand Colors */
-  --color-primary: #002a32;
-  --color-accent: #ed254e;
-  --color-on-accent: #fff;
-
-  /* Neutral Colors */
-  --color-muted: #5f777c;
-  --color-subtle: #888;
-  --color-border: #e0e0e0;
-
-  /*Estados para Chips */
-  --color-success: #008f64; /* Verde neón tipo “terminal” */
-  --color-error: #ff3333; /* Rojo neón, más vibrante que el destructive */
-  --color-warning: #ffc800; /* Amarillo brillante tipo advertencia futurista */
-  --color-info: #57b8ff; /* Azul cian frío que complementa tu secondary */
-
-  /*Animations */
-  --animate-bounce-right: bounce-right 0.6s ease-in-out infinite;
-}
-
-@custom-variant dark (&:where(.dark, .dark *));
-
-@media (max-width: 480px) {
-  .role {
-    font-size: 10px;
-  }
-  .section-title {
-    font-size: 2.6rem;
-    letter-spacing: -2px;
-  }
-}
+/* =================================
+   ANIMATIONS
+================================= */
 
 @keyframes bounce-right {
   0%,
   100% {
     transform: translateX(0);
   }
+
   50% {
     transform: translateX(5px);
+  }
+}
+
+/* =================================
+   RESPONSIVE STYLES
+================================= */
+
+@media (max-width: 480px) {
+  .role {
+    font-size: 10px;
+  }
+
+  .section-title {
+    font-size: 2.6rem;
+    letter-spacing: -2px;
   }
 }

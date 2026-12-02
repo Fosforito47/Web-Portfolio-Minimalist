@@ -44,7 +44,7 @@ export function CardMedia({
   /**
    * Declaramos una imagen por defecto en caso de que el componente no provea una imagen o el link este roto
    */
-  const defaultImg = ` ${ratio} bg-black/5`;
+  const defaultImg = ` ${ratio} bg-surface`;
 
   return (
     <div
@@ -69,7 +69,7 @@ export function CardMedia({
         />
       ) : (
         <div className="flex flex-col items-center justify-center p-4">
-          <span className="text-sm font-semibold text-muted">
+          <span className="text-sm font-semibold text-text-subtle">
             {PreviewImg ? "Image failed" : "No Image"}
           </span>
         </div>
@@ -117,7 +117,7 @@ export function CardContent({
       {title && (
         <h3
           className={twMerge(
-            `text-xl font-semibold mb-2 text-primary ${titleClass}`,
+            `text-xl font-semibold mb-2 text-text-primary ${titleClass}`,
           )}
         >
           {title}
@@ -126,7 +126,7 @@ export function CardContent({
       {description && (
         <p
           className={twMerge(
-            `text-sm text-muted  leading-relaxed ${descriptionClass}`,
+            `text-sm text-text-subtle  leading-relaxed ${descriptionClass}`,
           )}
         >
           {description}
@@ -161,7 +161,7 @@ export function ChipsContainer({ Chips }) {
 }
 export function Chip({ label }) {
   return (
-    <div className="px-3 py-[2px] border border-subtle-0 w-fit rounded-2xl">
+    <div className="px-3 py-[2px] border border-border-0 w-fit rounded-2xl">
       <p className="text-[10px] text-subtle font-medium">{label}</p>
     </div>
   );
@@ -269,9 +269,7 @@ export function CardContainer({
     .trim();
 
   const scaleStyle = scale ? "hover:-translate-y-[3px]" : "";
-  const shadowStyle = shadow
-    ? "hover:shadow-[0_10px_30px_rgba(0,0,0,0.08)]"
-    : "";
+  const shadowStyle = shadow ? "hover:shadow-card-hover" : "";
 
   return (
     <div

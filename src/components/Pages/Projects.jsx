@@ -10,7 +10,7 @@ import {
 import { Button } from "../UI/Button";
 import { Chip } from "../UI/Chip";
 import HACC_Cover from "../../assets/images/projects/project-zine/cover.jpg";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function Projects() {
   /**
@@ -20,6 +20,11 @@ function Projects() {
    * "All": es el valor inicial, por lo que inicialmente mostraremos todos los proyectos.
    */
   const [activeFilter, setActiveFilter] = useState("All");
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", isDark);
+  }, [isDark]);
 
   const cards = [
     {
@@ -36,7 +41,7 @@ function Projects() {
     },
     {
       id: 2,
-      title: "Card 2",
+      title: "Breeze ",
       description:
         "lorem ipsum dolor sit amet consectetur adipiscing elit mollit pariatur quas cum similique duis ea occaecat aliquip dolor ea occaecat",
       buttonText: "See Project",
@@ -60,6 +65,7 @@ function Projects() {
       buttonText: "See Project",
       ImgLink: "",
       alt: "",
+      category: "Coding",
     },
   ];
   const filters = ["All", "Illustrations and 2D Art", "Photography", "Coding"];
@@ -77,7 +83,7 @@ function Projects() {
   return (
     <section
       id="projects"
-      className="pt-10 md:pt-30 pb-20 px-4 md:px-20 relative"
+      className="pt-10 md:pt-10 pb-20 px-4 md:px-20 relative"
     >
       <p className="role">THINGS I'VE DONE</p>
       <h1 className="section-title">Projects.</h1>
@@ -87,7 +93,10 @@ function Projects() {
             key={filter}
             label={filter}
             active={activeFilter === filter}
-            onClick={() => setActiveFilter(filter)}
+            onClick={() => {
+              setActiveFilter(filter);
+              filter === "Coding" ? setIsDark(true) : setIsDark(false);
+            }}
           ></Chip>
         ))}
       </div>

@@ -61,7 +61,7 @@ export function Chip({
         ${colorStyles[color] ?? colorStyles.primary}
         ${variantStyles[variant] ?? variantStyles.outlined}
         ${sizeStyles[size] ?? sizeStyles.medium}
-        hover:border-primary  hover:transition-none
+        hover:border-primary dark:hover:border-white  hover:transition-none
         ${className}
       `}
     >
@@ -79,7 +79,7 @@ export function Chip({
       <span
         className={`
           transition-colors duration-300
-          ${active ? "text-accent" : "text-primary"}
+          ${active ? "text-accent" : "text-text-primary"}
         `}
       >
         {label}

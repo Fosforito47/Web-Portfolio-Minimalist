@@ -14,12 +14,12 @@ const SideBar = () => {
     w-full md:w-[220px]  
     shrink-0  gap-6 md:gap-8 
     border-b md:border-b-0 md:border-r 
-    border-border 
+    border-border
     px-4 md:px-[30px] 
     py-2 md:py-10
     items-center md:items-stretch"
     >
-      <h1 className="text-md grow items-center md:flex-none  md:text-[28px] font-bold  leading-5 md:leading-10 text-primary">
+      <h1 className="text-md grow items-center md:flex-none  md:text-[28px] font-bold  leading-5 md:leading-10 text-text-primary">
         Boris Delgadillo
       </h1>
 
@@ -30,8 +30,8 @@ const SideBar = () => {
             href={href}
             className={`border-b py-1.5 text-xs md:text-sm transition duration-200 hover:border-accent hover:text-accent ${
               active
-                ? "border-sidebar text-sidebar"
-                : "border-transparent text-neutral-500"
+                ? "border-border text-accent"
+                : "border-transparent text-text-secondary"
             }`}
           >
             {label}
@@ -39,7 +39,7 @@ const SideBar = () => {
         ))}
       </div>
       <div className="hidden md:block mt-auto">
-        <p className="text-sm text-neutral-500">Footer</p>
+        <p className="text-sm text-text-subtle">Footer</p>
       </div>
     </aside>
   );
