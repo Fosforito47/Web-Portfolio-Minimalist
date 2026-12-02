@@ -198,6 +198,7 @@ export function CardButton({
   TrailingIcon = DefaultIcon,
   Icon = DefaultIcon,
   onClick,
+  disabled,
 }) {
   //   const variantButton = variant ? variant : "primary";
 
@@ -210,6 +211,7 @@ export function CardButton({
           Icon={Icon}
           onClick={onClick}
           className="w-12 h-9  grow"
+          disabled={disabled}
         />
       </div>
     ) : (
@@ -218,6 +220,7 @@ export function CardButton({
           variant="primary"
           TrailingIcon={TrailingIcon}
           text={buttonText}
+          disabled={disabled}
           onClick={onClick}
           className=" w-full gap-o "
         />

@@ -9,6 +9,28 @@ import { twMerge } from "tailwind-merge"; //esta libreria te permite merge dos e
  * disabled: desactiva el botón (visual y funcionalmente).
  */
 
+export function DisabledIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="lucide lucide-face-slightly-frowning preview-icon"
+    >
+      <path d="M15 10V9" />
+      <path d="M9 10V9" />
+      <path d="M9 16a5 5 0 0 1 6 0" />
+      <circle cx="12" cy="12" r="10" />
+    </svg>
+  );
+}
+
 export function Button({
   text = "",
   variant = "primary",
@@ -115,10 +137,14 @@ export function Button({
       {LeadingIcon && !iconOnly && <LeadingIcon size={iconSize} />}
 
       {/* Texto del botón */}
-      {!iconOnly && <span>{text}</span>}
+      {!iconOnly && <span>{disabled ? "Preview not available" : text}</span>}
 
       {/* Ícono a la derecha */}
-      {TrailingIcon && !iconOnly && <TrailingIcon size={iconSize} />}
+      {TrailingIcon && !iconOnly && disabled === true ? (
+        <DisabledIcon size={iconSize} />
+      ) : (
+        <TrailingIcon size={iconSize} />
+      )}
 
       {/* Solo ícono */}
       {iconOnly && <Icon size={iconSize} />}
