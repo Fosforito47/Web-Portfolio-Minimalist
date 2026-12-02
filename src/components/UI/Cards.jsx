@@ -184,7 +184,7 @@ export function CardActions({
   return (
     <div
       className={twMerge(
-        `flex ${direction === "col" ? "flex-col" : ""}  gap-3  ${alignment} ${className || ""}`,
+        `flex ${direction === "col" ? "flex-col" : ""}  gap-3  ${alignment} mt-auto ${className || ""}`,
       )}
     >
       {children}
@@ -245,7 +245,12 @@ export function ContentContainer({
         : "justify-center";
 
   return (
-    <div className={twMerge(`${layoutClass} ${alignment} ${gap}`, className)}>
+    <div
+      className={twMerge(
+        `${layoutClass} ${alignment} ${gap} flex-1`,
+        className,
+      )}
+    >
       {children}
     </div>
   );
@@ -260,8 +265,9 @@ export function CardContainer({
 }) {
   const base = `
     w-full min-w-[230px]
+    flex flex-col
     border border-border rounded-xl
-    transition-all duration-300 transform overflow-hidden
+    transition-all duration-300 transform 
     group
 
   `
