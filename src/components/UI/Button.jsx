@@ -78,7 +78,7 @@ export function Button({
         px-[20px] py-[8px]
 		`,
     secondary: `
-        border-2 border-tertiary/50  text-primary rounded-3xl 
+        border-2 border-primary text-text-primary rounded-3xl 
 		enabled:hover:bg-accent enabled:hover:text-on-accent 
         enabled:hover:border-2  enabled:hover:border-accent
         px-[20px] py-[6px]
@@ -140,11 +140,12 @@ export function Button({
       {!iconOnly && <span>{disabled ? "Preview not available" : text}</span>}
 
       {/* Ícono a la derecha */}
-      {TrailingIcon && !iconOnly && disabled === true ? (
-        <DisabledIcon size={iconSize} />
-      ) : (
-        <TrailingIcon size={iconSize} />
-      )}
+      {!iconOnly &&
+        (disabled ? (
+          <DisabledIcon />
+        ) : (
+          TrailingIcon && <TrailingIcon size={iconSize} />
+        ))}
 
       {/* Solo ícono */}
       {iconOnly && <Icon size={iconSize} />}
