@@ -14,7 +14,7 @@ createRoot(document.getElementById("root")).render(
       <Routes>
         <Route path="/" element={<App />}>
           {/* <Route path="index.html" element={<Projects />} /> */}
-          <Route index element={<Projects />} />
+          <Route index element={<About />} />
           <Route path="about" element={<About />} />
           <Route path="works" element={<Projects />} />
           <Route path="projects/hacc-zine" element={<HACC_Zine />} />

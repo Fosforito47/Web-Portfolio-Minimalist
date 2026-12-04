@@ -59,7 +59,7 @@ function Projects() {
         "Visual identity design for Breeze Dental Clinic, focused on creating a friendly, modern, and approachable brand through its logo, typography, and visual elements.",
       buttonText: "See Project",
       disabled: true,
-      ImgLink: Breeze_Cover,
+      imgLink: Breeze_Cover,
       alt: "Breeze Visual Identity",
       category: "Illustrations and 2D Art",
     },
@@ -70,7 +70,7 @@ function Projects() {
       description:
         "Galaxy Generator is an interactive website. Built using JavaScript, HTML, and Three.js, it offers a dynamic experience for exploring procedural 3D galaxy generation.",
       buttonText: "See Project",
-      ImgLink: Galaxy_Generator,
+      imgLink: Galaxy_Generator,
       projectLink: "https://galaxy-generator.borisdelgadillo.com/",
       githubLink: "https://github.com/Fosforito47/Galaxy-Generator",
       alt: "Galaxy Generator",
