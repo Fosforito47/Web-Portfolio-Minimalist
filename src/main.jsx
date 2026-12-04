@@ -13,8 +13,10 @@ createRoot(document.getElementById("root")).render(
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<App />}>
-          <Route path="index.html" element={<Projects />} />
-          <Route path="about" element={<Projects />} />
+          {/* <Route path="index.html" element={<Projects />} /> */}
+          <Route index element={<Projects />} />
+          <Route path="about" element={<About />} />
+          <Route path="works" element={<Projects />} />
           <Route path="projects/hacc-zine" element={<HACC_Zine />} />
         </Route>
 
