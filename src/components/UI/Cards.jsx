@@ -292,6 +292,7 @@ export function CardContainer({
 }) {
   const base = `
     w-full min-w-[230px]
+    bg-surface-elevated
     flex flex-col
     border border-border rounded-xl
     transition-all duration-300 transform 

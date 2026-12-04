@@ -15,14 +15,14 @@
 
   /* Semantic colors */
   --color-background: #ffffff;
-  --color-surface: #f4f6f5;
-  --color-surface-elevated: #ffffff;
+  --color-surface: #f7f0e7;
+  --color-surface-elevated: #fffcf8;
 
   --color-text-primary: #002a32;
   --color-text-secondary: #536b70;
-  --color-text-subtle: #78888a;
+  --color-text-subtle: #827d75;
 
-  --color-border: #dce3e1;
+  --color-border: #e7ddd1;
 
   /* Feedback colors */
   --color-success: #008f64;
@@ -45,15 +45,15 @@
 :root {
   color-scheme: light;
 
-  --color-background: #ffffff;
-  --color-surface: #f4f6f5;
-  --color-surface-elevated: #ffffff;
+  --color-background: #fff9f2;
+  --color-surface: #f7f0e7;
+  --color-surface-elevated: #fffcf8;
 
   --color-text-primary: #002a32;
   --color-text-secondary: #536b70;
-  --color-text-subtle: #78888a;
+  --color-text-subtle: #827d75;
 
-  --color-border: #dce3e1;
+  --color-border: #e7ddd1;
 
   --shadow-card: 0 4px 12px rgb(0 42 50 / 8%);
   --shadow-card-hover: 0 10px 30px rgb(0 42 50 / 14%);
