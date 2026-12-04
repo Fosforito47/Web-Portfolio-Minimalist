@@ -4,6 +4,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import App from "./App.jsx";
 import Projects from "./components/Pages/Projects.jsx";
+import About from "./components/Pages/About.jsx";
+import HACC_Zine from "./components/Pages/Projects/HACC_Zine";
 // import Page404 from "./components/Pages/Page404.jsx";
 
 createRoot(document.getElementById("root")).render(
@@ -12,6 +14,8 @@ createRoot(document.getElementById("root")).render(
       <Routes>
         <Route path="/" element={<App />}>
           <Route path="index.html" element={<Projects />} />
+          <Route path="about" element={<Projects />} />
+          <Route path="projects/hacc-zine" element={<HACC_Zine />} />
         </Route>
 
         {/* <Route path="*" element={<Page404 />} /> */}

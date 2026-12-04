@@ -7,10 +7,12 @@ import {
   CardContent,
   CardMedia,
 } from "../UI/Cards";
-import { Button } from "../UI/Button";
 import { Chip } from "../UI/Chip";
 import HACC_Cover from "../../assets/images/projects/project-zine/cover.jpg";
+import Breeze_Cover from "../../assets/images/projects/project-breeze/cover.jpg";
+import Galaxy_Generator from "../../assets/images/projects/galaxy-generator/cover.png";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function Projects() {
   /**
@@ -22,9 +24,18 @@ function Projects() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [isDark, setIsDark] = useState(false);
 
+  /**Declaramos el navigate hook como una constante porque los hooks solo pueden ser declarados
+   * dentro del body de nuestro componente, nunca dentro de una funcion o evento
+   */
+  const navigate = useNavigate();
+
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
   }, [isDark]);
+
+  const handleClick = (link) => {
+    window.open(link, "_blank"); // "_blank" = nueva pestaña
+  };
 
   const cards = [
     {
@@ -34,28 +45,36 @@ function Projects() {
       description:
         "A small guidebook-style zine introducing a fictional corporation. Designed as an internal manual, it explores the organization's identity, operations, and procedures.",
       buttonText: "See Project",
-      ImgLink: HACC_Cover,
-      alt: "",
+      imgLink: HACC_Cover,
+      projectLink: "/projects/hacc-zine",
+      alt: "Zine Project",
       classNameMedia: "object-[0%_32%] scale-110 group-hover:scale-115",
       category: "Illustrations and 2D Art",
     },
     {
       id: 2,
-      title: "Breeze ",
+      title: "Breeze Visual Identity",
+      key: "",
       description:
-        "lorem ipsum dolor sit amet consectetur adipiscing elit mollit pariatur quas cum similique duis ea occaecat aliquip dolor ea occaecat",
+        "Visual identity design for Breeze Dental Clinic, focused on creating a friendly, modern, and approachable brand through its logo, typography, and visual elements.",
       buttonText: "See Project",
-      ImgLink: "",
-      alt: "",
+      disabled: true,
+      ImgLink: Breeze_Cover,
+      alt: "Breeze Visual Identity",
+      category: "Illustrations and 2D Art",
     },
     {
       id: 3,
-      title: "Card 3",
+      title: "Galaxy Generator",
+      key: "",
       description:
-        "lorem ipsum dolor sit amet consectetur adipiscing elit mollit pariatur quas cum similique duis ea occaecat aliquip dolor ea occaecat",
+        "Galaxy Generator is an interactive website. Built using JavaScript, HTML, and Three.js, it offers a dynamic experience for exploring procedural 3D galaxy generation.",
       buttonText: "See Project",
-      ImgLink: "",
-      alt: "",
+      ImgLink: Galaxy_Generator,
+      projectLink: "https://galaxy-generator.borisdelgadillo.com/",
+      githubLink: "https://github.com/Fosforito47/Galaxy-Generator",
+      alt: "Galaxy Generator",
+      category: "Coding",
     },
     {
       id: 4,
@@ -83,7 +102,7 @@ function Projects() {
   return (
     <section
       id="projects"
-      className="pt-10 md:pt-10 pb-20 px-4 md:px-20 relative"
+      className="pt-10 md:pt-10 pb-20 px-4 md:px-20 relative min-h-[120%]"
     >
       <p className="role">THINGS I'VE DONE</p>
       <h1 className="section-title">Projects.</h1>
@@ -108,15 +127,19 @@ function Projects() {
               title,
               description,
               buttonText,
-              ImgLink,
+              disabled,
+              imgLink,
+              projectLink,
+              githubLink,
               alt,
               classNameMedia,
+              category,
             },
             index,
           ) => (
-            <CardContainer id={id} scale shadow key={index}>
+            <CardContainer id={id} scale shadow key={id}>
               <CardMedia
-                PreviewImg={ImgLink}
+                PreviewImg={imgLink}
                 alt={alt}
                 className={classNameMedia}
               />
@@ -127,7 +150,21 @@ function Projects() {
                   description={description}
                 />
                 <CardActions align="right">
-                  <CardButton buttonText={buttonText} variant="secondary" />
+                  <CardButton
+                    buttonText={buttonText}
+                    disabled={disabled}
+                    onClick={() => {
+                      navigate(projectLink);
+                    }}
+                  />
+                  {category === "Coding" ? (
+                    <CardButton
+                      variant="icon"
+                      onClick={() => handleClick(githubLink)}
+                    />
+                  ) : (
+                    ""
+                  )}
                 </CardActions>
               </ContentContainer>
             </CardContainer>
