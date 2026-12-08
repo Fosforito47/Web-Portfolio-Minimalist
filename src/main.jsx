@@ -6,6 +6,7 @@ import App from "./App.jsx";
 import Projects from "./components/Pages/Projects.jsx";
 import About from "./components/Pages/About.jsx";
 import HACC_Zine from "./components/Pages/Projects/HACC_Zine";
+import Home from "./components/Pages/Home.jsx";
 // import Page404 from "./components/Pages/Page404.jsx";
 
 createRoot(document.getElementById("root")).render(
@@ -14,7 +15,7 @@ createRoot(document.getElementById("root")).render(
       <Routes>
         <Route path="/" element={<App />}>
           {/* <Route path="index.html" element={<Projects />} /> */}
-          <Route index element={<About />} />
+          <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="works" element={<Projects />} />
           <Route path="projects/hacc-zine" element={<HACC_Zine />} />
