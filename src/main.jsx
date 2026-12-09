@@ -3,9 +3,10 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import App from "./App.jsx";
-import Projects from "./components/Pages/Projects.jsx";
 import About from "./components/Pages/About.jsx";
-import HACC_Zine from "./components/Pages/Projects/HACC_Zine";
+import Projects from "./components/Pages/Projects.jsx";
+import Contact from "./components/Pages/Contact.jsx";
+import Zine from "./components/Pages/Projects/Zine.jsx";
 import Home from "./components/Pages/Home.jsx";
 // import Page404 from "./components/Pages/Page404.jsx";
 
@@ -18,7 +19,8 @@ createRoot(document.getElementById("root")).render(
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="works" element={<Projects />} />
-          <Route path="projects/hacc-zine" element={<HACC_Zine />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="projects/zine" element={<Zine />} />
         </Route>
 
         {/* <Route path="*" element={<Page404 />} /> */}

@@ -3,6 +3,7 @@ import React from "react";
 export function Grid({ children, variant, gap = 8, className = "" }) {
   const gridClass = {
     base: `grid grid-cols-1 md:grid-cols-1 lg:grid-cols-3 min-h-[100%]`,
+    contact: `grid grid-cols-1 sm:grid-cols-2 max-w-4xl`,
   };
 
   const gridClassStyle = gridClass[variant] || gridClass.base;

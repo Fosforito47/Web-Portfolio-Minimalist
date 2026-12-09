@@ -125,7 +125,9 @@ export default function Home() {
   "
       >
         <span className="block whitespace-nowrap text-black">WELCOME TO</span>
-        <span className="block whitespace-nowrap text-accent">MY WORLD!</span>
+        <span className="block whitespace-nowrap text-accent">
+          MY PORTFOLIO!
+        </span>
       </h1>
     </section>
   );

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { X } from "lucide-react";
+import { twMerge } from "tailwind-merge";
 
 export function Chip({
   label,
@@ -55,17 +56,17 @@ export function Chip({
     <button
       type="button"
       onClick={onClick}
-      className={`
+      className={twMerge(`
         inline-flex items-center rounded-full
         font-medium select-none border-[1.5px]
         transition-all duration-300
-        cursor-pointer
+        ${onClick ? "cursor-pointer" : "cursor-default"}    
         ${colorStyles[color] ?? colorStyles.primary}
         ${variantStyles[variant] ?? variantStyles.outlined}
         ${sizeStyles[size] ?? sizeStyles.medium}
        ${hover ? `hover:border-primary dark:hover:border-white  hover:transition-none` : ``}
         ${className}
-      `}
+      `)}
     >
       {/* Avatar */}
       {avatar && (

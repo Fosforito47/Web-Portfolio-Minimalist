@@ -4,9 +4,7 @@ function About() {
       id="about"
       className="pt-10 md:pt-10 pb-20 px-4 md:px-20 relative min-h-[120%] w-250"
     >
-      <h1 className="font-bold text-[2.6rem] md:text-[4.5rem] text-accent">
-        About Me.
-      </h1>
+      <h1 className="section-title">About Me.</h1>
       <p className="text-[1.2rem] tracking-widest text-text-subtle mb-10">
         CHICAGO · 2026
       </p>

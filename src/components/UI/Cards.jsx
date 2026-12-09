@@ -113,8 +113,8 @@ export function CardIcon({ size = "p-3", align = "center", Icon }) {
 
   return (
     <div className="">
-      <div className={`${size}  ${aligment} bg-accent/20  rounded-lg`}>
-        <Icon className="w-6 h-6 text-accent items-center" />
+      <div className={`${size} flex ${aligment} `}>
+        <Icon className="w-6 h-6 text-text-primary group-hover:text-accent" />
       </div>
     </div>
   );
@@ -125,19 +125,20 @@ export function CardContent({
   title = "Default Title",
   description = "Default Description",
   align = "left",
+  contentClass,
   titleClass,
   descriptionClass,
   children,
 }) {
   const textAlign =
     align === "center"
-      ? "text-center mb-3"
+      ? "text-center mb-4"
       : align === "right"
         ? "text-right mb-4"
         : "text-left mb-4";
 
   return (
-    <div className={textAlign}>
+    <div className={twMerge(`${textAlign}${contentClass}`)}>
       {title && (
         <h3
           className={twMerge(
@@ -292,6 +293,7 @@ export function CardContainer({
 }) {
   const base = `
     w-full min-w-[230px]
+    hover:border-accent 
     bg-surface-elevated
     flex flex-col
     border border-border rounded-xl

@@ -11,6 +11,7 @@ import { Chip } from "../UI/Chip";
 import HACC_Cover from "../../assets/images/projects/project-zine/cover.jpg";
 import Breeze_Cover from "../../assets/images/projects/project-breeze/cover.jpg";
 import Galaxy_Generator from "../../assets/images/projects/galaxy-generator/cover.png";
+import Big_Head_Cover from "../../assets/images/projects/big-head/cover.png";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -46,25 +47,13 @@ function Projects() {
         "A small guidebook-style zine introducing a fictional corporation. Designed as an internal manual, it explores the organization's identity, operations, and procedures.",
       buttonText: "See Project",
       imgLink: HACC_Cover,
-      projectLink: "/projects/hacc-zine",
+      projectLink: "/projects/zine",
       alt: "Zine Project",
       classNameMedia: "object-[0%_32%] scale-110 group-hover:scale-115",
-      category: "Illustrations and 2D Art",
+      category: "Graphic Design",
     },
     {
       id: 2,
-      title: "Breeze Visual Identity",
-      key: "",
-      description:
-        "Visual identity design for Breeze Dental Clinic, focused on creating a friendly, modern, and approachable brand through its logo, typography, and visual elements.",
-      buttonText: "See Project",
-      disabled: true,
-      imgLink: Breeze_Cover,
-      alt: "Breeze Visual Identity",
-      category: "Illustrations and 2D Art",
-    },
-    {
-      id: 3,
       title: "Galaxy Generator",
       key: "",
       description:
@@ -77,17 +66,44 @@ function Projects() {
       category: "Coding",
     },
     {
-      id: 4,
-      title: "Card 4",
+      id: 3,
+      title: "Ravinia Poster",
+      key: "",
       description:
-        "lorem ipsum dolor sit amet consectetur adipiscing elit mollit pariatur quas cum similique duis ea occaecat aliquip dolor ea occaecat",
+        "Galaxy Generator is an interactive website. Built using JavaScript, HTML, and Three.js, it offers a dynamic experience for exploring procedural 3D galaxy generation.",
       buttonText: "See Project",
-      ImgLink: "",
-      alt: "",
+      imgLink: Galaxy_Generator,
+      projectLink: "https://galaxy-generator.borisdelgadillo.com/",
+      githubLink: "https://github.com/Fosforito47/Galaxy-Generator",
+      alt: "Galaxy Generator",
+      category: "Coding",
+    },
+    {
+      id: 4,
+      title: "Breeze Visual Identity",
+      key: "",
+      description:
+        "Visual identity design for Breeze Dental Clinic, focused on creating a friendly, modern, and approachable brand through its logo, typography, and visual elements.",
+      buttonText: "See Project",
+      disabled: true,
+      imgLink: Breeze_Cover,
+      alt: "Breeze Visual Identity",
+      category: "Graphic Desgin",
+    },
+    {
+      id: 5,
+      title: "Big Head",
+      description:
+        "Big Head  is an experimental 3D modeling and web interaction project. It features a 3D head that tracks the cursor's position as it moves across the screen.",
+      buttonText: "See Project",
+      disabled: true,
+      imgLink: Big_Head_Cover,
+      githubLink: "",
+      alt: "3d Model project",
       category: "Coding",
     },
   ];
-  const filters = ["All", "Illustrations and 2D Art", "Photography", "Coding"];
+  const filters = ["All", "Graphic Design", "Photography", "Coding"];
 
   /**
    * filteredCards es una constante que alamcena un nuevo array con los datos filtrados
@@ -157,7 +173,7 @@ function Projects() {
                       navigate(projectLink);
                     }}
                   />
-                  {category === "Coding" ? (
+                  {category === "Coding" && githubLink !== "" ? (
                     <CardButton
                       variant="icon"
                       onClick={() => handleClick(githubLink)}
