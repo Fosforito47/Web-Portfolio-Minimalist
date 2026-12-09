@@ -13,6 +13,7 @@ import Breeze_Cover from "../../assets/images/projects/project-breeze/cover.jpg"
 import Galaxy_Generator from "../../assets/images/projects/galaxy-generator/cover.png";
 import Big_Head_Cover from "../../assets/images/projects/big-head/cover.png";
 import Ravinia_Cover from "../../assets/images/projects/ravinia/Ravinia_Poster.jpg";
+import Ligth_Goes_Out from "../../assets/images/projects/ligth-goes-out/cover.png";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -36,7 +37,7 @@ function Projects() {
   }, [isDark]);
 
   const handleClick = (link) => {
-    window.open(link, "_blank"); // "_blank" = nueva pestaña
+    window.open(link, "_blank", "noopener,noreferrer"); // "_blank" = nueva pestaña
   };
 
   const cards = [
@@ -102,6 +103,19 @@ function Projects() {
       githubLink: "",
       alt: "3d Model project",
       category: "Coding",
+    },
+    {
+      id: 6,
+      title: "Before the Light Goes Out",
+      key: "",
+      description:
+        "A photographic series exploring friendship relationship between a photographer and his muse. Told through visual storytelling,",
+      buttonText: "See Project",
+      imgLink: Ligth_Goes_Out,
+      projectLink: "/projects/ligth_goes_out",
+      classNameMedia: "object-[0%_25%]  group-hover:scale-110",
+      alt: "Before the light goes out, photography project",
+      category: "Photography",
     },
   ];
   const filters = ["All", "Graphic Design", "Photography", "Coding"];
@@ -171,7 +185,15 @@ function Projects() {
                     buttonText={buttonText}
                     disabled={disabled}
                     onClick={() => {
-                      navigate(projectLink);
+                      if (/^https?:\/\//.test(projectLink)) {
+                        window.open(
+                          projectLink,
+                          "_blank",
+                          "noopener,noreferrer",
+                        );
+                      } else {
+                        navigate(projectLink);
+                      }
                     }}
                   />
                   {category === "Coding" && githubLink !== "" ? (
