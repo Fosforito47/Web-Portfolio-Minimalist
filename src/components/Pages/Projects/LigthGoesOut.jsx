@@ -1,4 +1,4 @@
-import Cover from "../../../assets/images/projects/ligth-goes-out/Cover.png";
+import Cover from "../../../assets/images/projects/ligth-goes-out/cover.png";
 import one from "../../../assets/images/projects/ligth-goes-out/1.jpg";
 import two from "../../../assets/images/projects/ligth-goes-out/2.jpg";
 import three from "../../../assets/images/projects/ligth-goes-out/3.jpg";
