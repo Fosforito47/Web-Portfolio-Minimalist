@@ -6,6 +6,7 @@ export function Chip({
   variant = "outlined",
   color = "primary",
   size = "medium",
+  hover = true,
   icon,
   avatar,
   onClick,
@@ -36,6 +37,7 @@ export function Chip({
   const sizeStyles = {
     medium: "text-[12px] px-3 py-[6px]",
     large: "text-[14px] px-4 py-[8px]",
+    xl_2: "text-[16px] px-5 py-[10px]",
   };
 
   const variantStyles = {
@@ -61,7 +63,7 @@ export function Chip({
         ${colorStyles[color] ?? colorStyles.primary}
         ${variantStyles[variant] ?? variantStyles.outlined}
         ${sizeStyles[size] ?? sizeStyles.medium}
-        hover:border-primary dark:hover:border-white  hover:transition-none
+       ${hover ? `hover:border-primary dark:hover:border-white  hover:transition-none` : ``}
         ${className}
       `}
     >
