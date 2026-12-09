@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Github, Linkedin, FileText, Mail, ArrowUpRight } from "lucide-react";
+import { FileText, Mail, ArrowUpRight } from "lucide-react";
+import { FaLinkedinIn } from "react-icons/fa6";
+import { FiGithub } from "react-icons/fi";
 
 import { Grid } from "../UI/Grid";
 import { href } from "react-router-dom";
@@ -11,7 +13,7 @@ const contactLinks = [
     description: "Explore my code and development projects.",
     label: "Visit GitHub",
     href: "https://github.com/Fosforito47",
-    Icon: Github,
+    Icon: FiGithub,
   },
   {
     id: 2,
@@ -19,7 +21,7 @@ const contactLinks = [
     description: "Let's connect and grow our professional network.",
     label: "Visit LinkedIn",
     href: "https://www.linkedin.com/in/boris-delgadillo-romero/",
-    Icon: Linkedin,
+    Icon: FaLinkedinIn,
   },
   {
     id: 3,
