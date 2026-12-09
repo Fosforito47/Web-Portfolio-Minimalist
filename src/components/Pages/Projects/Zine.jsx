@@ -20,7 +20,7 @@ function Zine() {
   return (
     <section
       id="projects/zine"
-      className="pt-10 md:pt-10 pb-20 px-4 md:px-20 relative min-h-[120%] w-250"
+      className="pt-10 md:pt-10 pb-20 px-4 md:px-20 relative min-h-[120%] w-full max-w-250"
     >
       <h1 className="section-title">HACC ZINE.</h1>
       <p className="text-[1.2rem] tracking-widest text-text-subtle mb-10">

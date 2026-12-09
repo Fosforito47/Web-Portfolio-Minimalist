@@ -12,6 +12,7 @@ import HACC_Cover from "../../assets/images/projects/project-zine/cover.jpg";
 import Breeze_Cover from "../../assets/images/projects/project-breeze/cover.jpg";
 import Galaxy_Generator from "../../assets/images/projects/galaxy-generator/cover.png";
 import Big_Head_Cover from "../../assets/images/projects/big-head/cover.png";
+import Ravinia_Cover from "../../assets/images/projects/ravinia/Ravinia_Poster.jpg";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -70,13 +71,13 @@ function Projects() {
       title: "Ravinia Poster",
       key: "",
       description:
-        "Galaxy Generator is an interactive website. Built using JavaScript, HTML, and Three.js, it offers a dynamic experience for exploring procedural 3D galaxy generation.",
-      buttonText: "See Project",
-      imgLink: Galaxy_Generator,
-      projectLink: "https://galaxy-generator.borisdelgadillo.com/",
-      githubLink: "https://github.com/Fosforito47/Galaxy-Generator",
-      alt: "Galaxy Generator",
-      category: "Coding",
+        "A poster designed for the 2027 Ravinia Festival Poster Competition.",
+      buttonText: "See Full Image",
+      imgLink: Ravinia_Cover,
+      projectLink: "/projects/ravinia",
+      classNameMedia: "object-[0%_90%]  group-hover:scale-110",
+      alt: "Ravinia Poster 2027",
+      category: "Graphic Design",
     },
     {
       id: 4,

@@ -7,6 +7,7 @@ import About from "./components/Pages/About.jsx";
 import Projects from "./components/Pages/Projects.jsx";
 import Contact from "./components/Pages/Contact.jsx";
 import Zine from "./components/Pages/Projects/Zine.jsx";
+import Ravinia from "./components/Pages/Projects/Ravinia.jsx";
 import Home from "./components/Pages/Home.jsx";
 // import Page404 from "./components/Pages/Page404.jsx";
 
@@ -21,6 +22,7 @@ createRoot(document.getElementById("root")).render(
           <Route path="works" element={<Projects />} />
           <Route path="contact" element={<Contact />} />
           <Route path="projects/zine" element={<Zine />} />
+          <Route path="projects/ravinia" element={<Ravinia />} />
         </Route>
 
         {/* <Route path="*" element={<Page404 />} /> */}
