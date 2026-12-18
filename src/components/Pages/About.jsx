@@ -1,4 +1,5 @@
 function About() {
+  document.documentElement.classList.toggle("dark", false);
   return (
     <section
       id="about"

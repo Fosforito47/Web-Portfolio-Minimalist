@@ -1,0 +1,148 @@
+/* ==========================================================
+   BigHeadTutorial – estilos del contenido del tutorial
+   Usa los tokens del tema de Tailwind v4 (--color-*).
+   ========================================================== */
+
+/* ---------- Párrafos ---------- */
+.tut-p {
+  color: var(--color-text-primary);
+  line-height: 2; /* leading-loose */
+  margin-bottom: 1.5rem;
+}
+.tut-p--lg {
+  margin-bottom: 2.5rem;
+}
+.tut-p--sm {
+  margin-bottom: 1rem;
+}
+.tut-p--xs {
+  margin-bottom: 0.75rem;
+}
+
+/* ---------- Títulos y etiquetas ---------- */
+.tut-h3 {
+  color: var(--color-text-primary);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.tut-label {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+.tut-label--bold {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.tut-divider {
+  margin: 3rem 0;
+  height: 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ---------- Código en línea destacado ---------- */
+.tut-key {
+  border-radius: 0.25rem;
+  background-color: var(--color-surface);
+  padding: 0.125rem 0.375rem;
+  color: var(--color-accent);
+}
+
+/* ---------- Enlaces ---------- */
+.tut-link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Listas ---------- */
+.tut-list {
+  list-style: disc;
+  margin-left: 1.5rem;
+  margin-bottom: 2rem;
+  color: var(--color-text-primary);
+}
+.tut-list > li + li {
+  margin-top: 0.5rem;
+}
+.tut-list--sm {
+  margin-bottom: 1.5rem;
+}
+.tut-list--lg {
+  margin-bottom: 2.5rem;
+}
+.tut-list--ordered {
+  list-style: decimal;
+}
+
+/* ---------- Cita ---------- */
+.tut-quote {
+  margin: 1.5rem 0;
+  border-left: 4px solid var(--color-accent);
+  padding-left: 1.25rem;
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+/* ---------- Callouts (NOTE / IMPORTANT) ---------- */
+.tut-callout {
+  margin: 2rem 0;
+  border-left: 4px solid var(--color-accent);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background-color: var(--color-surface);
+  padding: 1rem 1.25rem;
+}
+.tut-callout__title {
+  color: var(--color-text-primary);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.tut-callout__text {
+  color: var(--color-text-primary);
+  line-height: 2;
+  margin-bottom: 0.75rem;
+}
+.tut-callout__text:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Tablas ---------- */
+.tut-table-wrap {
+  margin: 2rem 0;
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+.tut-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.tut-table thead {
+  background-color: var(--color-surface);
+}
+.tut-table th {
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid var(--color-border);
+}
+.tut-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+.tut-table td.tut-table__mono {
+  color: var(--color-accent);
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+}
+
+.code-section > div[id] {
+  scroll-margin-top: 3rem; /* espacio sobre el título */
+}

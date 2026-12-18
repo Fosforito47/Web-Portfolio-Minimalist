@@ -10,6 +10,7 @@ import Zine from "./components/Pages/Projects/Zine.jsx";
 import Ravinia from "./components/Pages/Projects/Ravinia.jsx";
 import Home from "./components/Pages/Home.jsx";
 import LigthGoesOut from "./components/Pages/Projects/LigthGoesOut.jsx";
+import BigHeadTutorial from "./components/Pages/Projects/BigHead.jsx";
 // import Page404 from "./components/Pages/Page404.jsx";
 
 createRoot(document.getElementById("root")).render(
@@ -25,6 +26,10 @@ createRoot(document.getElementById("root")).render(
           <Route path="projects/zine" element={<Zine />} />
           <Route path="projects/ravinia" element={<Ravinia />} />
           <Route path="projects/ligth_goes_out" element={<LigthGoesOut />} />
+          <Route
+            path="projects/big_head_tutorial"
+            element={<BigHeadTutorial />}
+          />
         </Route>
 
         {/* <Route path="*" element={<Page404 />} /> */}

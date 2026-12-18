@@ -7,6 +7,8 @@ import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { Leva, useControls } from "leva";
 
 function Scene() {
+  document.documentElement.classList.toggle("dark", false);
+
   const pointer = useThree((s) => s.pointer);
   const gl = useThree((s) => s.gl);
 

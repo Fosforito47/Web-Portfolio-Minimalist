@@ -6,6 +6,8 @@ import { FiGithub } from "react-icons/fi";
 import { Grid } from "../UI/Grid";
 import { href } from "react-router-dom";
 
+document.documentElement.classList.toggle("dark", false);
+
 const contactLinks = [
   {
     id: 1,

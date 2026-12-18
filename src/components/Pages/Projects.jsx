@@ -98,7 +98,7 @@ function Projects() {
       description:
         "Big Head  is an experimental 3D modeling and web interaction project. It features a 3D head that tracks the cursor's position as it moves across the screen.",
       buttonText: "See Project",
-      disabled: true,
+      projectLink: "/projects/big_head_tutorial",
       imgLink: Big_Head_Cover,
       githubLink: "",
       alt: "3d Model project",

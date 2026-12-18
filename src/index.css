@@ -83,7 +83,9 @@
 /* =================================
    GLOBAL STYLES
 ================================= */
-
+html {
+  scroll-behavior: smooth;
+}
 body {
   font-family: "Inter", sans-serif;
   background-color: var(--color-background);
@@ -108,6 +110,35 @@ body {
   font-weight: bold;
   margin-bottom: 40px;
   color: var(--color-text-primary);
+}
+/* =================================
+   Codign Pages
+================================= */
+.code-section {
+  scroll-margin-top: 100px;
+}
+.code-subtitle {
+  color: var(--accent);
+  font-size: 1.875rem; /* 30px */
+  line-height: 2.25rem; /* 36px */
+  font-weight: 700;
+  margin-bottom: 1.5rem; /* 24px */
+}
+
+/* ---------- Párrafos ---------- */
+.tut-p {
+  color: var(--color-text-primary);
+  line-height: 2; /* leading-loose */
+  margin-bottom: 1.5rem;
+}
+.code-p--lg {
+  margin-bottom: 2.5rem;
+}
+.code-p--sm {
+  margin-bottom: 1rem;
+}
+.code-p--xs {
+  margin-bottom: 0.75rem;
 }
 
 /* =================================

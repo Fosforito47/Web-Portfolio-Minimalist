@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/shikijs/shiki/main/packages/shiki/src/themes/theme.schema.json",
+  "name": "dracula-custom",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#10272c",
+    "editor.foreground": "#f8f8f2"
+  },
+  "tokenColors": [
+    {
+      "scope": ["keyword"],
+      "settings": {
+        "foreground": "#ff79c6"
+      }
+    },
+    {
+      "scope": ["string"],
+      "settings": {
+        "foreground": "#f1fa8c"
+      }
+    },
+    {
+      "scope": ["function"],
+      "settings": {
+        "foreground": "#50fa7b"
+      }
+    },
+    {
+      "scope": ["comment"],
+      "settings": {
+        "foreground": "#6272a4"
+      }
+    }
+  ]
+}
