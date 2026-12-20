@@ -50,6 +50,7 @@ function CodeBlock({ children, lang = "jsx" }) {
     <div
       tabIndex={0}
       className="
+       code-block
         relative my-6 overflow-x-auto rounded-xl border border-border
         text-sm leading-relaxed
         cursor-text

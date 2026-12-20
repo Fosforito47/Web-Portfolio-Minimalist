@@ -149,3 +149,11 @@
 .code-section > div[id] {
   scroll-margin-top: 3rem; /* espacio sobre el título */
 }
+
+/* .code-block pre,
+.code-block code {
+  font-family: var(--font-code);
+  font-size: 1.8rem;
+  font-variant-ligatures: none;
+  font-synthesis: none;
+} */

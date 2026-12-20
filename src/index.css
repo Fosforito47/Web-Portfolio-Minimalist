@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/*Fonts  para el CodeBlocks*/
+@font-face {
+  font-family: "MinecraftFont";
+  src: url("/monogram.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap; /* muestra texto con otra fuente mientras carga */
+}
+
 /* Dark Mode Configuration */
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -37,6 +46,10 @@
 
   /* Animations */
   --animate-bounce-right: bounce-right 0.6s ease-in-out infinite;
+
+  /*Fonts*/
+  --font-code:
+    "MinecraftFont", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 /* =================================
