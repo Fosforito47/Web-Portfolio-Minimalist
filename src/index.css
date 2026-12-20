@@ -24,11 +24,12 @@
 
   --color-border: #e7ddd1;
 
-  /* Feedback colors */
-  --color-success: #008f64;
-  --color-error: #ff3333;
-  --color-warning: #ffc800;
-  --color-info: #57b8ff;
+  /* Feedback colors  */
+  --color-success: #0f7a55;
+  --color-warning: #a35f00;
+  --color-error: #c62828;
+  --color-danger: var(--color-error);
+  --color-info: #1d6fa5;
 
   /* Shadows */
   --shadow-card: 0 4px 12px rgb(0 42 50 / 8%);
@@ -66,6 +67,35 @@
 .dark {
   color-scheme: dark;
 
+  /* Accent (naranja) */
+  --color-accent: #e37909;
+  --color-on-accent: #140e0c; /* texto oscuro: el blanco no contrasta bien sobre el naranja */
+
+  /* Fondos: derivados de #140e0c */
+  --color-background: #140e0c;
+  --color-surface: #1f1714;
+  --color-surface-elevated: #2a201c;
+
+  /* Textos (tonos cálidos para armonizar con el fondo) */
+  --color-text-primary: #f6ede9;
+  --color-text-secondary: #c4b2ab;
+  --color-text-subtle: #9a8a84;
+
+  --color-border: #3d302b;
+
+  /* Feedback */
+  --color-success: #34c38f;
+  --color-warning: #f2c230;
+  --color-error: #f2555a;
+  --color-info: #5ab4f0;
+
+  /* Sombras con el naranja del accent (227 121 9) */
+  --shadow-card: 0 0 12px rgb(227 121 9 / 12%);
+  --shadow-card-hover: 0 0 22px rgb(227 121 9 / 30%);
+}
+/* .dark {
+  color-scheme: dark;
+
   --color-background: #07191d;
   --color-surface: #10272c;
   --color-surface-elevated: #18343a;
@@ -78,7 +108,7 @@
 
   --shadow-card: 0 0 12px rgb(237 37 78 / 12%);
   --shadow-card-hover: 0 0 22px rgb(237 37 78 / 30%);
-}
+} */
 
 /* =================================
    GLOBAL STYLES

@@ -3,7 +3,7 @@
   "name": "dracula-custom",
   "type": "dark",
   "colors": {
-    "editor.background": "#10272c",
+    "editor.background": "#2a201c",
     "editor.foreground": "#f8f8f2"
   },
   "tokenColors": [

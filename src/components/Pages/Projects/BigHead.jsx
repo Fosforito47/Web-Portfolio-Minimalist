@@ -1,46 +1,7 @@
 import CodeBlock from "../../UI/CodeBlock";
 import FloatingMenu from "../../UI/FloatingMenu";
-
-/* ---------- Componentes auxiliares ---------- */
-
-function Callout({ title, children }) {
-  return (
-    <div className="tut-callout">
-      <p className="tut-callout__title">{title}</p>
-      {children}
-    </div>
-  );
-}
-
-function DataTable({ headers, rows, monoColumn = 0 }) {
-  return (
-    <div className="tut-table-wrap">
-      <table className="tut-table">
-        <thead>
-          <tr>
-            {headers.map((header) => (
-              <th key={header}>{header}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row[0]}>
-              {row.map((cell, i) => (
-                <td
-                  key={i}
-                  className={i === monoColumn ? "tut-table__mono" : undefined}
-                >
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
+import Callout from "../../UI/Callout";
+import DataTable from "../../UI/DataTable";
 
 function BigHeadTutorial() {
   document.documentElement.classList.toggle("dark", true);
@@ -85,9 +46,9 @@ function BigHeadTutorial() {
           </p>
 
           <p className="tut-p">
-            <strong>Big Head</strong> is an experimental 3D modeling and web
-            interaction project. It consists of a 3D head that follows the
-            cursor as it moves across the screen.
+            <span className="tut-label--bold">Big Head</span> is an experimental
+            3D modeling and web interaction project. It consists of a 3D head
+            that follows the cursor as it moves across the screen.
           </p>
 
           <p className="tut-p">
@@ -108,14 +69,17 @@ function BigHeadTutorial() {
 
           <p className="tut-p">
             To build this project, we'll use React together with{" "}
-            <strong>React Three Fiber (R3F)</strong> to render our 3D model.
+            <span className="tut-label--bold">React Three Fiber (R3F)</span> to
+            render our 3D model.
           </p>
 
           <p className="tut-p tut-p--lg">
-            We could build it using Three.js and Vanilla JavaScript. However,
-            React Three Fiber makes our work as developers much easier because
-            it allows us to use React components and tools to build and control
-            3D scenes.
+            We could build it using{" "}
+            <span className="tut-label--bold">Three.js</span> and{" "}
+            <span className="tut-label--bold">Vanilla JavaScript</span>.
+            However, React Three Fiber makes our work as developers much easier
+            because it allows us to use React components and tools to build and
+            control 3D scenes.
           </p>
 
           <h3 className="tut-h3">
@@ -123,10 +87,10 @@ function BigHeadTutorial() {
           </h3>
 
           <p className="tut-p">
-            <strong>Vite</strong> is a frontend development tool that supports
-            multiple frameworks. I recommend it because it allows us to start a
-            local development server quickly and requires very little
-            configuration to get started.
+            <span className="tut-label--bold">Vite</span> is a frontend
+            development tool that supports multiple frameworks. I recommend it
+            because it allows us to start a local development server quickly and
+            requires very little configuration to get started.
           </p>
 
           <p className="tut-p tut-p--sm">
@@ -160,7 +124,8 @@ function BigHeadTutorial() {
 Ok to proceed? (y)`}</CodeBlock>
 
           <p className="tut-p">
-            Type <code className="tut-key">y</code> and press Enter.
+            Type <span className="tut-key">y</span> and press{" "}
+            <span className="tut-key">Enter</span>.
           </p>
 
           <p className="tut-p">
@@ -196,7 +161,9 @@ Ok to proceed? (y)`}</CodeBlock>
 └`}</CodeBlock>
 
           <p className="tut-p">
-            Use the arrow keys to select <strong>React</strong> and press Enter.
+            Use the <span className="tut-key">arrow keys</span> to select{" "}
+            <span className="tut-label--bold">React</span> and press{" "}
+            <span className="tut-key">Enter</span>.
           </p>
 
           <h3 className="tut-h3">Select a variant</h3>
@@ -207,7 +174,8 @@ Ok to proceed? (y)`}</CodeBlock>
 │ JavaScript`}</CodeBlock>
 
           <p className="tut-p">
-            For this project, we'll use <strong>JavaScript</strong>.
+            For this project, we'll use{" "}
+            <span className="tut-label--bold">JavaScript</span>.
           </p>
 
           <h3 className="tut-h3">Select a linter</h3>
@@ -218,13 +186,14 @@ Ok to proceed? (y)`}</CodeBlock>
           </p>
 
           <p className="tut-p">
-            A <em>linter</em> is a tool that detects syntax errors and potential
-            bad practices without having to run our code.
+            A <span className="tut-label--bold">linter</span> is a tool that
+            detects syntax errors and potential bad practices without having to
+            run our code.
           </p>
 
           <p className="tut-p">
-            For this project, I'll use ESLint, but you can choose whichever tool
-            you prefer.
+            For this project, I'll use <span className="tut-key">ESLint</span> ,
+            but you can choose whichever tool you prefer.
           </p>
 
           <p className="tut-p">
@@ -258,8 +227,10 @@ Ok to proceed? (y)`}</CodeBlock>
           </p>
 
           <p className="tut-p tut-p--lg">
-            Simply copy the address shown next to <code>Local</code> and open it
-            in your browser. Our React application is now running!
+            Simply copy the address shown next to{" "}
+            <span className="tut-label--bold">Local</span> and open it in your
+            browser. Our <span className="tut-label--bold">React</span>{" "}
+            application is now running!
           </p>
 
           <h3 className="tut-h3">1.3. Install the dependencies</h3>
@@ -269,7 +240,8 @@ Ok to proceed? (y)`}</CodeBlock>
           </p>
 
           <p className="tut-p tut-p--sm">
-            In the terminal, first navigate to the project folder:
+            In the terminal, first navigate to the{" "}
+            <span className="tut-key">project folder</span> :
           </p>
 
           <CodeBlock lang="jsx">cd big-head</CodeBlock>
@@ -463,13 +435,13 @@ export default App;`}</CodeBlock>
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";`}</CodeBlock>
 
           <p className="tut-p">
-            <strong>GLTFLoader</strong> is responsible for loading files in the
-            GLTF or GLB format.
+            <span className="tut-label--bold">GLTFLoader</span> is responsible
+            for loading files in the GLTF or GLB format.
           </p>
 
           <p className="tut-p">
-            <strong>DRACOLoader</strong> allows us to decode geometries that use
-            Draco compression.
+            <span className="tut-label--bold">DRACOLoader</span> allows us to
+            decode geometries that use Draco compression.
           </p>
 
           <p className="tut-p">
@@ -533,9 +505,9 @@ import * as THREE from "three";`}</CodeBlock>
           <CodeBlock lang="jsx">{`dracoLoader.setDecoderPath("./draco/");`}</CodeBlock>
 
           <p className="tut-p tut-p--lg">
-            <strong>Note:</strong> Make sure to use the decoder files included
-            with the version of Three.js installed in your project to maintain
-            compatibility.
+            <span className="tut-label--bold">Note:</span> Make sure to use the
+            decoder files included with the version of Three.js installed in
+            your project to maintain compatibility.
           </p>
 
           <hr className="tut-divider" />
@@ -964,7 +936,8 @@ body,
           </p>
 
           <p className="tut-p">
-            In this project, we'll use <strong>Leva</strong>, a library that
+            In this project, we'll use{" "}
+            <span className="tut-label--bold">Leva</span>, a library that
             provides a graphical interface for controlling and adjusting our
             scene's parameters directly from the browser. This means we won't
             have to manually modify the code every time we want to try something
@@ -1346,11 +1319,12 @@ const targetRotX = state.pointer.y;`}</CodeBlock>
 
           <ul className="tut-list">
             <li>
-              <strong>X axis:</strong> allows us to tilt the head up and down.
+              <span className="tut-label--bold">X axis:</span> allows us to tilt
+              the head up and down.
             </li>
             <li>
-              <strong>Y axis:</strong> allows us to turn the head left and
-              right.
+              <span className="tut-label--bold">Y axis:</span> allows us to turn
+              the head left and right.
             </li>
           </ul>
 
@@ -1610,7 +1584,8 @@ targetRotX = -0.4; // Approx. -22.9 degrees`}</CodeBlock>
 
           <p className="tut-p">
             To do this, we'll use a mathematical function called{" "}
-            <strong>Linear Interpolation</strong>, also known as <em>Lerp</em>.
+            <span className="tut-label--bold">Linear Interpolation</span>, also
+            known as <em>Lerp</em>.
           </p>
 
           <p className="tut-p">Three.js provides this functionality through:</p>

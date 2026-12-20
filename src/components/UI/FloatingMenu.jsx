@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const NO_SECTIONS = [];
+const DESKTOP_QUERY = "(min-width: 1280px)"; // breakpoint xl de Tailwind
+
+const isDesktop = () =>
+  typeof window !== "undefined" && window.matchMedia(DESKTOP_QUERY).matches;
 
 function FloatingMenu({ sections = NO_SECTIONS }) {
   const [activeSection, setActiveSection] = useState(sections[0]?.id ?? "");
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(isDesktop);
 
   // Mientras hacemos scroll por un clic, ignoramos al observer para que el
   // resaltado no "parpadee" por las secciones intermedias.
@@ -98,6 +102,9 @@ function FloatingMenu({ sections = NO_SECTIONS }) {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
+    // En pantallas pequeñas el menú tapa el contenido: lo cerramos al elegir
+    if (!isDesktop()) setIsOpen(false);
+
     element.scrollIntoView({
       behavior: prefersReducedMotion ? "auto" : "smooth",
       block: "start",
@@ -107,9 +114,9 @@ function FloatingMenu({ sections = NO_SECTIONS }) {
   return (
     <nav
       aria-label="Table of contents"
-      className="fixed right-8 top-1/2 z-50 -translate-y-1/2"
+      className="fixed bottom-4 right-4 z-50 xl:bottom-auto xl:right-8 xl:top-1/2 xl:-translate-y-1/2"
     >
-      <div className="max-h-[80vh] w-64 overflow-y-auto rounded-xl border border-border bg-background/90 p-4 shadow-lg backdrop-blur-md">
+      <div className="max-h-[70vh] w-44 sm:w-64 overflow-y-auto xl:max-h-[80vh] rounded-xl border border-border bg-background/90 p-3 shadow-lg sm:p-4 backdrop-blur-md">
         <button
           type="button"
           onClick={() => setIsOpen((open) => !open)}
@@ -131,13 +138,13 @@ function FloatingMenu({ sections = NO_SECTIONS }) {
                     href={`#${section.id}`}
                     onClick={(event) => handleClick(event, section.id)}
                     aria-current={isActive ? "location" : undefined}
-                    className={`block border-l-2 py-1 pl-3 text-sm transition-colors ${
+                    className={`block border-l-2 py-1 pl-3 text-xs transition-colors sm:text-sm ${
                       isActive
                         ? "border-accent font-semibold text-accent"
                         : "border-transparent text-text-secondary hover:text-text-primary"
                     }`}
                   >
-                    <span className="mr-2 opacity-50">
+                    <span className="mr-2 hidden opacity-50 sm:inline">
                       {String(index).padStart(2, "0")}
                     </span>
                     {section.title}
